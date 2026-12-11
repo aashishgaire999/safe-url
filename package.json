@@ -1,18 +1,50 @@
 {
-  "name": "@codyza/safe-url",
+  "name": "ssrf-safe-url",
   "version": "0.1.0",
   "description": "Stop your server from being tricked into fetching private addresses (SSRF). Zero dependencies.",
   "type": "module",
   "exports": {
-    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
-    "./node": { "types": "./src/node.d.ts", "default": "./src/node.js" }
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./node": {
+      "types": "./src/node.d.ts",
+      "default": "./src/node.js"
+    }
   },
-  "files": ["src"],
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test test/*.test.js" },
-  "keywords": ["ssrf", "security", "url", "validation", "dns-rebinding", "private-ip"],
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "ssrf",
+    "security",
+    "url",
+    "validation",
+    "dns-rebinding",
+    "private-ip",
+    "ssrf-protection",
+    "fetch",
+    "zero-dependency"
+  ],
   "license": "MIT",
   "author": "Codyza (https://www.codyza.com)",
-  "repository": { "type": "git", "url": "git+https://github.com/aashishgaire999/safe-url.git" },
-  "sideEffects": false
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aashishgaire999/safe-url.git"
+  },
+  "homepage": "https://github.com/aashishgaire999/safe-url#readme",
+  "bugs": {
+    "url": "https://github.com/aashishgaire999/safe-url/issues"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -1,5 +1,7 @@
 # safe-url
 
+[![npm](https://img.shields.io/npm/v/ssrf-safe-url)](https://www.npmjs.com/package/ssrf-safe-url) [![tests](https://github.com/aashishgaire999/safe-url/actions/workflows/test.yml/badge.svg)](https://github.com/aashishgaire999/safe-url/actions/workflows/test.yml) ![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
+
 **Stop your server from being tricked into fetching private addresses.** Zero dependencies.
 
 If your app fetches links that users give it (link previews, screenshots, webhooks, "import from URL"), someone can submit a link that points *inside* your network: your database, your admin panel, or the cloud metadata service that hands out credentials. This is **server-side request forgery (SSRF)**, and it's in the [OWASP Top 10](https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_%28SSRF%29/).
@@ -7,12 +9,12 @@ If your app fetches links that users give it (link previews, screenshots, webhoo
 Checking the link's text isn't enough. `https://127.0.0.1.nip.io/` looks like an ordinary domain but points at your own server. `safe-url` checks the text **and** the address your server actually connects to.
 
 ```sh
-npm install github:aashishgaire999/safe-url
+npm install ssrf-safe-url
 ```
 
 ```js
-import { checkUrl } from "@codyza/safe-url"          // anywhere: browser, edge, Node
-import { safeFetch } from "@codyza/safe-url/node"    // Node servers
+import { checkUrl } from "ssrf-safe-url"        // anywhere: browser, edge, Node
+import { safeFetch } from "ssrf-safe-url/node"  // Node servers
 
 checkUrl("https://example.com/page#top")   // "https://example.com/page"
 checkUrl("https://169.254.169.254/")       // null (cloud metadata)
@@ -56,7 +58,7 @@ A `lookup` function for Node's `http`, `https`, `net` or any `Agent`, if you'd r
 
 ```js
 import https from "node:https"
-import { publicLookup } from "@codyza/safe-url/node"
+import { publicLookup } from "ssrf-safe-url/node"
 
 https.get(url, { lookup: publicLookup }, (res) => { /* ... */ })
 const agent = new https.Agent({ lookup: publicLookup })
