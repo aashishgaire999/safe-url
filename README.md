@@ -9,7 +9,7 @@ If your app fetches links that users give it (link previews, screenshots, webhoo
 Checking the link's text isn't enough. `https://127.0.0.1.nip.io/` looks like an ordinary domain but points at your own server. `safe-url` checks the text **and** the address your server actually connects to.
 
 ```sh
-npm install ssrf-safe-url
+npm install github:aashishgaire999/safe-url
 ```
 
 ```js
